@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #121212;
+        color: #e0e0e0;
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        background-color: #1f1f1f;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav p {
+        font-weight: bold;
+        color: #bb86fc;
+        margin: 0;
+        font-size: 1.2rem;
+    }
+
+    #header {
+        margin: 0;
+        font-size: 1.5rem;
+    }
+
+    #user {
+        color: #03dac6;
+    }
+
+    .navspan {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .navbutton {
+        background-color: #333;
+        color: #e0e0e0;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .navbutton:hover {
+        background-color: #555;
+    }
+
+    .form-body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+    }
+
+    .form-textarea {
+        background-color: #1f1f1f;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        width: 100%;
+        max-width: 600px;
+    }
+
+    .form-textarea h1 {
+        text-align: center;
+        color: #bb86fc;
+        margin-top: 0;
+    }
+
+    .line {
+        height: 2px;
+        background-color: #03dac6;
+        margin: 10px 0 20px;
+    }
+
+    .textbox {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #555;
+        background-color: #2c2c2c;
+        color: #e0e0e0;
+        border-radius: 5px;
+        resize: vertical;
+        font-size: 1rem;
+    }
+
+    .textbox::placeholder {
+        color: #aaa;
+    }
+
+    .smallBox {
+        height: 40px;
+    }
+
+    .bigBox {
+        min-height: 150px;
+    }
+
+    #ourpreviewimage {
+        display: none;
+        border-radius: 5px;
+        margin-left: 10px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 15px;
+        background-color: #03dac6;
+        color: #121212;
+        border: none;
+        border-radius: 5px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .submit-btn:hover {
+        background-color: #018786;
+    }
+
+    #preview {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    #singlePost {
+        background-color: #1f1f1f;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        width: 100%;
+        max-width: 600px;
+    }
+
+    #singlePost p {
+        margin: 5px 0;
+    }
+
+    #singlePost img {
+        border-radius: 5px;
+        margin-top: 10px;
+    }
+
+    #singlePost button {
+        margin-top: 10px;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        background-color: #bb86fc;
+        color: #121212;
+        transition: background-color 0.3s ease;
+    }
+
+    #singlePost button:hover {
+        background-color: #9f5ae6;
+    }
+</style>
+<body>
+    <div class="nav">
+        <p> Blog app</p>
+        <h1 id="header"> Hello <span id="user"> loading... </span></h1>
+
+        <span class="navspan">
+            <img src="" alt="" id="dp" width="40px" height="40px" style="border-radius: 50%;">
+            
+
+            <button class="navbutton" onclick="profile()">profile</button> <button class="navbutton"
+                onclick="logOut()">log out</button></span>
+    </div>
+
+
+
+
+    <div class="form-body">
+        <div class="form-image"></div>
+        <div class="form-textarea">
+            <h1> Post blog </h1>
+            <div class="line"></div>
+            <form>
+                <textarea class="textbox smallBox" id="forTitle" name="title" placeholder="Title" maxlength="30"
+                    required accept-charset="utf-8"> </textarea>
+
+                <textarea class="textbox bigBox" id="forDescription" name="messageText"
+                    placeholder="Write your message here" maxlength="600" required accept-charset="utf-8"></textarea>
+
+                <div>
+                    <input type="file" id="piicture" style="display: inline; width: 40%;" onchange="pickPicture(event)">
+                    <img width="40px" id="ourpreviewimage" height="40px" alt="preview image">
+                </div>
+
+                <br>
+                <br>
+
+
+                <button class="submit-btn" type="button" onclick="postBlog(event)">SEND</button>
+            </form>
+
+        </div>
+    </div>
+
+
+    <div id="preview">
+
+
+
+    </div>
+
+</body>
+
+</html>
+<script>
+    let database = JSON.parse(localStorage.getItem('myownDatabase')) || []
+    let currentUserIndex = localStorage.getItem('authUserIndex')
+    let currentUser = database[currentUserIndex]
+
+    function checkUser() {
+        if (!currentUser) {
+            alert('unauthorized')
+            location.href = 'login.html'
+        } else {
+            console.log(currentUser);
+            user.innerHTML = currentUser.username
+            dp.src = currentUser.profilePicture || 'https://i.pinimg.com/474x/e6/e4/df/e6e4df26ba752161b9fc6a17321fa286.jpg'
+        }
+    }
+    checkUser()
+
+    let currentUsersblogsArr = currentUser.blogPosts
+
+
+
+    function products(params) {
+        window.location.href = 'shop.html'
+    }
+
+
+
+    function logOut() {
+        let confirmUserExit = confirm('are you sure?')
+        if (confirmUserExit) {
+            alert('logout successful')
+            localStorage.removeItem('authUserIndex')
+            window.location.href = 'login.html'
+        }
+
+    }
+
+    function postBlog(ev) {
+
+
+
+
+
+        if (!forTitle.value.trim() || !forDescription.value.trim() || !ourpreviewimage.src) {
+            alert('please all fields are mandatory')
+
+        } else if (currentUsersblogsArr.find((blogObj) => blogObj.title === forTitle.value.trim().toLowerCase())) {
+            alert('blog already exists')
+
+        } else {
+            ev.target.innerHTML = 'Sending....'
+            ev.target.disabled = true
+
+
+            setTimeout(() => {
+                let blogObj = {
+                    title: forTitle.value.trim().toLowerCase(),
+                    description: forDescription.value.trim().toLowerCase(),
+                    image: ourpreviewimage.src,
+                    liked: false
+                }
+
+                currentUsersblogsArr.push(blogObj)
+                localStorage.setItem('myownDatabase', JSON.stringify(database))
+                alert('blog posted successfully')
+                displayBlogs()
+                ev.target.innerHTML = 'Send'
+                ev.target.disabled = false
+
+            }, 3000);
+
+
+
+
+
+        }
+
+
+
+    }
+
+    function pickPicture(e) {
+        let file = piicture.files[0]
+        if (!file) {
+            alert('please attach file')
+            return
+        }
+        let reader = new FileReader()
+        reader.readAsDataURL(file)
+        reader.addEventListener('load', (e) => {
+            ourpreviewimage.style.display = 'block'
+            ourpreviewimage.src = e.target.result
+        })
+
+    }
+
+
+
+
+    function displayBlogs() {
+        preview.innerHTML = ''
+
+        currentUsersblogsArr.forEach((blogObj, i) => {
+
+        
+
+
+            preview.innerHTML += ` <div id="singlePost"> 
+         <p> ${capitalizeFirstLetter(blogObj.title)} </p>
+         <p> ${blogObj.description} </p>
+            <img src="${blogObj.image}" width="100px" height="100px"/>
+            <button onclick="helpLike(${i})"> ${blogObj.liked ? 'liked' : 'not-liked'} </button>
+
+            <button onclick="deletePost(${i})"> delete </button>
+            <div/>
+            `
+        });
+
+    }
+
+    displayBlogs()
+
+    function helpLike(index) {
+        currentUsersblogsArr[index].liked = !currentUsersblogsArr[index].liked
+        localStorage.setItem('myownDatabase', JSON.stringify(database))
+        displayBlogs()
+
+
+
+    }
+
+    function capitalizeFirstLetter(text) {
+        let finalText = text.toLowerCase()
+        finalText = finalText.replace(finalText[0], finalText[0].toUpperCase())
+
+        return finalText
+    }
+
+    function deletePost(index) {
+        currentUsersblogsArr.splice(index, 1)
+        localStorage.setItem('myownDatabase', JSON.stringify(database))
+        displayBlogs()
+
+    }
+
+    function profile() {
+        window.location.href = 'profile.html'
+    }
+</script>

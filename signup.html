@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Sign-Up</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: #e0e0e0; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .signup-container {
+            background-color: #1e1e1e;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            width: 320px;
+            text-align: center;
+            border: 1px solid #333;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #f0f0f0;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #b0b0b0;
+            font-size: 14px;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 6px;
+            color: #f0f0f0;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input[type="text"]:focus, input[type="password"]:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-image: linear-gradient(45deg, #007bff, #00bfff);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <h2>Create an Account</h2>
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username">
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="text" id="email">
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password">
+        </div>
+        <div class="form-group">
+            <label for="confirmpassword">Confirm Password</label>
+            <input type="password" id="confirmpassword">
+        </div>
+        <button onclick="signUp()">
+            Sign Up
+        </button>
+    </div>
+</body>
+</html>
+<script>
+    let database = JSON.parse(localStorage.getItem('myownDatabase')) || []
+
+
+
+    function signUp() {
+
+        if (!username.value.trim() || !email.value.trim() || !password.value.trim() || !confirmpassword.value.trim()) {
+            alert('all fields are mandatory')
+            return
+        }
+
+        if (database.find((userObj) => { return userObj.email === email.value.trim() })) {
+            alert('user already exists')
+            return
+        }
+
+        if (password.value.trim() !== confirmpassword.value.trim()) {
+            alert('passwords do not match')
+            return
+        }
+
+
+        let userObj = {
+            username: username.value.trim(),
+            email: email.value.trim(),
+            password: password.value.trim(),
+            blogPosts: [],
+            profilePicture: null
+        }
+
+        database.push(userObj)
+        localStorage.setItem('myownDatabase', JSON.stringify(database))
+        console.log(database);
+        window.location.href = 'login.html'
+
+    }
+
+</script>
